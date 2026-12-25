@@ -19,7 +19,7 @@ This code of conduct outlines our expectations for participants within the commu
 
 ## Unacceptable Behavior
 
-- If you witness or experience unacceptable behavior, please report it at [dev.baptiste.zahnow@gmail.com](mailto:dev.baptiste.zahnow@gmail.com).
+- If you witness or experience unacceptable behavior, please report it at [ruhanrouf@proton.me](mailto:ruhanrouf@proton.me).
 - All reports will be reviewed and investigated promptly and confidentially.
 - Violations of the code of conduct may result in disciplinary actions, including removal from the community.
 
@@ -29,4 +29,4 @@ By participating in this community, you agree to abide by this code of conduct.
 
 ## Contact Information
 
-For any questions or concerns, please contact [dev.baptiste.zahnow@gmail.com](mailto:dev.baptiste.zahnow@gmail.com)
+For any questions or concerns, please contact [ruhanrouf@proton.me](mailto:ruhanrouf@proton.me)

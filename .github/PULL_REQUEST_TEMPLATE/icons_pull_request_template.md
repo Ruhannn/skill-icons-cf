@@ -17,4 +17,4 @@
 - [ ] Added icon(s) to the appropriate directory
 - [ ] Updated documentation with the new icon(s)
 - [ ] Verified the icon(s) display correctly
-- [ ] If the icon has light and dark, verified the auto switch works correctly
+- [ ] Verified both light and dark variants for themed icons

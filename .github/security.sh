@@ -1,21 +1,13 @@
-if [[ $1 -eq 0 ]]; then
-    has_img=$(grep -l "data:image/png;base64" ./assets/*.svg)
-
-    if [ -z "$has_img" ]; then
-        echo "no image found in svg"
+check_svg() {
+    local matches status
+    if matches=$(grep -lF -- "$1" ./assets/*.svg); then
+        printf '%s:\n%s\n' "$2" "$matches" >&2
+        return 1
     else
-        echo "image found in svg, please reformat you svg to have no image"
-        echo "$has_img"
-        exit 1
+        status=$?
+        [[ $status -eq 1 ]] || return "$status"
     fi
-else
-    has_js_tag=$(grep -l "<script" ./assets/*.svg)
+}
 
-    if [[ -z "$has_js_tag" ]]; then
-        echo "no xss attack found"
-    else
-        echo "xss attack detected in following file:"
-        echo "$has_js_tag"
-        exit 1
-    fi
-fi
+check_svg 'data:image/png;base64' 'Embedded PNG found' || exit "$?"
+check_svg '<script' 'Script tag found' || exit "$?"

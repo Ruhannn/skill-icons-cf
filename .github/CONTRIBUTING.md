@@ -1,48 +1,36 @@
-# Contributing to the Project
+# Contributing to Skill Icons
 
-Thank you for your interest in contributing to our project! Here are some guidelines to help you get started.
+Fork [Ruhannn/skill-icons-cf](https://github.com/Ruhannn/skill-icons-cf), create a branch from `main`, and open a pull request against this fork. Please follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
-## How to Contribute
+## Run locally
 
-### Reporting Bugs
+Install [Bun](https://bun.sh/) and [Node.js 24](https://nodejs.org/). From the repository root:
 
-1. **Check for existing issues:** Before reporting a bug, check the issue tracker to see if it has already been reported.
-2. **Create a new issue:** If the bug has not been reported, create a new issue and provide detailed information, including steps to reproduce the bug, screenshots, and any relevant logs.
+```sh
+bun install --frozen-lockfile
+bun run dev
+```
 
-### Suggesting Enhancements
+Open [the local Worker](http://localhost:8787/api/icons?i=js,ts,py&perline=2&titles=true). No production credentials are needed. Restart `bun run dev` after adding or renaming assets to rebuild the catalog.
 
-1. **Check for existing suggestions:** Look through the issue tracker to see if your enhancement has already been suggested.
-2. **Create a new suggestion:** If it hasn't been suggested, open a new issue and describe the enhancement in detail, including its benefits and any potential drawbacks.
+## Add an icon
 
-### Submitting Pull Requests
+1. Choose a unique lowercase alphanumeric ID. Check the [catalog](../README.md#icons-list) and [aliases](../src/aliases.ts) first.
+2. Start with the [dark](./placeholder-dark.svg) or [light](./placeholder-light.svg) template. Keep the 256 × 256 viewBox and rounded background. Convert strokes and lettering to paths. Use self-contained SVGs without scripts, external resources, or embedded bitmap images. Prefix internal IDs with the icon name to avoid collisions in grids.
+3. Add `assets/name.svg` for a single version. For a themed icon, add `name-light.svg` and `name-dark.svg` under `assets/` instead.
+4. Run `bun run readme` to refresh the icon table. Commit the SVGs and README, not the generated Worker catalog.
+5. Preview the icon alone and next to other icons. Check `theme=light` and `theme=dark` and confirm that omitting `theme` selects dark.
 
-1. **Fork the repository:** Create a fork of the repository to work on your changes.
-2. **Make your changes:** Follow the coding standards and guidelines provided in this document.
-3. **Test your changes:** Ensure your changes are thoroughly tested.
-4. **Submit a pull request:** Open a pull request to the main repository and fill out the appropriate template.
+## Change the API
 
-#### Submitting a new Icon
+The Hono route lives in `src/index.ts`, SVG layout in `src/svg.ts`, and short names in `src/aliases.ts`. Keep existing embed URLs working. For a bug fix, include the failing query, expected rendering, and a regression test in `test/icons.test.ts`.
 
-1. Follow the exact same steps than [here](#submitting-pull-requests)
-2. **Icon:** Use the placeholder svg to start your Icon.
-3. **Software:** Use Figma or Illustrator for making svg.
+## Before opening a pull request
 
-Download placeholders:
+```sh
+bun run check
+bun run readme --check
+bun run build
+```
 
-<a href="./placeholder-dark.svg" download>placeholder-dark.svg</a>
-
-<a href="./placeholder-light.svg" download>placeholder-light.svg</a>
-
-### Coding Standards
-
-- **Style:** Follow the coding style used in the project.
-- **Documentation:** Ensure your code is well-documented.
-- **Commit messages:** Write clear and concise commit messages.
-
-## Code of Conduct
-
-Please adhere to our [Code of Conduct](CODE_OF_CONDUCT.md) in all your interactions with the project.
-
-## Getting Help
-
-If you need help or have questions, feel free to open an issue or contact one of the project maintainers.
+The last command bundles the Worker without publishing it. Include a sample request and screenshots for visual changes. Link the source and usage terms for new artwork. Maintainers handle Cloudflare deployments.

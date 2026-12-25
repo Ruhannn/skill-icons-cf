@@ -1,0 +1,25 @@
+{
+  "name": "skill-icons-cf",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "scripts": {
+    "generate": "bun scripts/generate.ts",
+    "readme": "bun scripts/readme.ts",
+    "dev": "bun run generate && vite --port 8787 --strictPort",
+    "check": "bun run generate && bun run cf-typegen && tsc --noEmit && bun test",
+    "build": "bun run generate && vite build",
+    "deploy": "bun run build && cf deploy --prebuilt",
+    "cf-typegen": "cf workers types"
+  },
+  "dependencies": {
+    "hono": "^5.0.5"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "@types/bun": "^1.5.0",
+    "cf": "^1.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.0.0"
+  }
+}

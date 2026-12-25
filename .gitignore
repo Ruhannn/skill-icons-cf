@@ -1,3 +1,12 @@
-.vercel
 .DS_Store
-.idea
+.idea/
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+.generated/
+assets/_catalog/
+
+!.dev.vars.example
+!.env.example
+.cloudflare/
