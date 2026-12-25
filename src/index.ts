@@ -48,7 +48,7 @@ app.get("/api/icons", async c => {
   }
 
   const icons = await loadIcons(c.env.ASSETS, names, mode);
-  // Count repeated artwork before starting the response.
+
   let size = 0;
 
   for (const name of names) {
